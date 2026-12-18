@@ -23,6 +23,9 @@
         <label for="fuel_burn">Fuel burn</label>
         <input type="number" id="fuel_burn" name="fuel_burn" min="10" required step="0.1">
 
+        {% if error%}
+            <p class="error">{{error}}</p>
+        {% endif %}
         <button type="submit">Plan flight</button>
     </form>
 </body>
