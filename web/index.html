@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="stylesheet" href="style.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flight Planner</title>
+</head>
+<body>
+    <h1>FLIGHT PLANNER</h1>
+    <h2>By Elhur</h2>
+    <form>
+        <label for="departure">Departure airport</label>
+        <input type="text" id="departure" name="departure" placeholder="CYUL" minlength="3" maxlength="4" required>
+
+        <label for="arrival">Arrival airport</label>
+        <input type="text" id="arrival" name="arrival" placeholder="CYQB" minlength="3" maxlength="4" required>
+
+        <label for="cruise_speed">Cruise speed</label>
+        <input type="number" id="cruise_speed" name="cruise_speed" min="10" required step="0.01">
+        
+        <label for="fuel_burn">Fuel burn</label>
+        <input type="number" id="fuel_burn" name="fuel_burn" min="10" required step="0.1">
+
+        <button type="submit">Plan flight</button>
+    </form>
+</body>
+</html>
