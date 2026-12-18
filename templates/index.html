@@ -10,7 +10,7 @@
     <div class="plane">✈️</div>
     <h1>FLIGHT PLANNER</h1>
     <h2>By Elhur</h2>
-    <form action="/plan" method="post">
+    <form action="/plan" method="post" class="card">
         <label for="departure">Departure airport</label>
         <input type="text" id="departure" name="departure" placeholder="CYUL" minlength="3" maxlength="4" required>
 
@@ -28,5 +28,22 @@
         {% endif %}
         <button type="submit">Plan flight</button>
     </form>
+
+    {% if result %}
+    <div class="card result-card">
+        <h2>{{result.icao}}</h2>
+        <p class="route">{{result.route}}</p>
+
+        <div class="stats">
+            <div class="stat"><p class="value">{{result.distance}}</p> <p class="label">NM</p></div>
+            <div class="stat"><p class="value">{{result.time}}</p> <p class="label">flight time</p></div>
+            <div class="stat"><p class="value">{{result.fuel}}</p> <p class="label">fuel incl. reserve</p></div>
+        </div>
+
+        <p class="metar"><code>{{result.metar_dep}}</code></p>
+        <p class="metar"><code>{{result.metar_arr}}</code></p>
+    </div>
+    {% endif %}
+
 </body>
 </html>

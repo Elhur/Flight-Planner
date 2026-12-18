@@ -26,10 +26,18 @@ def plan():
     tot_dist = distance_nm(dep, arr)
     t_flight_time = flight_time(tot_dist, cruise_speed)
     t_fuel_consumption = fuel_consumption(t_flight_time, fuel_burn)
-    
-    return(f"{dep['name']} -> {arr['name']}: {tot_dist:.2f}, {format_time(t_flight_time)}, {math.ceil(t_fuel_consumption)}L")
 
-        
+    result = {
+        "route": f"{dep['name']} → {arr['name']}",
+        "icao": f"{dep['icao']} → {arr['icao']}",
+        "distance": f"{tot_dist:.1f}",
+        "time": format_time(t_flight_time),
+        "fuel": f"{math.ceil(t_fuel_consumption)} L",
+        "metar_dep": get_metar(dep['icao']),
+        "metar_arr": get_metar(arr['icao'])
+    }
+
+    return render_template("index.html", result=result)
 
 if __name__ == "__main__":
     app.run(debug=True)
