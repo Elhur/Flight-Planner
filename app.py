@@ -15,10 +15,10 @@ def plan():
     cruise_speed = float(request.form["cruise_speed"])
     fuel_burn = float(request.form["fuel_burn"])
     if departure.lower() not in airports:
-        return render_template("index.html", error=f"Departure airport code {departure} not found. Try again.")
+        return render_template("index.html", departure = departure, arrival = arrival, cruise_speed = request.form["cruise_speed"], fuel_burn = request.form["fuel_burn"], error=f"Departure airport code {departure} not found. Try again.")
 
     if arrival.lower() not in airports:
-        return render_template("index.html", error=f"Arrival airport code {arrival} not found. Try again.")
+        return render_template("index.html", departure = departure, arrival = arrival, cruise_speed = request.form["cruise_speed"], fuel_burn = request.form["fuel_burn"], error=f"Arrival airport code {arrival} not found. Try again.")
     
     dep = airports[departure.lower()]
     arr = airports[arrival.lower()]
@@ -37,7 +37,7 @@ def plan():
         "metar_arr": get_metar(arr['icao'])
     }
 
-    return render_template("index.html", result=result)
+    return render_template("index.html", result=result, departure = departure, arrival = arrival, cruise_speed = request.form["cruise_speed"], fuel_burn = request.form["fuel_burn"])
 
 if __name__ == "__main__":
     app.run(debug=True)
