@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flight History</title>
+</head>
+<body>
+    <ul>
+        {% for row in rows %}
+            <li>{{row[0]}} {{ row[1] }} → {{ row[2] }} {{ row[3] }}kts {{ "%.2f"% row[5] }}NM {{ format_time(row[6]) }} {{ "%.1f"% row[4] }} {{ "%.1f"% row[7] }}L</li>
+        {% endfor %}
+    </ul>
+</body>
+</html>

@@ -1,8 +1,15 @@
 from flask import Flask, render_template, request
 from calculator import airports, distance_nm, flight_time, fuel_consumption, format_time, get_metar
 import math
+from database import init_db, save_flight, get_flight
+
+init_db()
 
 app = Flask(__name__)
+
+@app.route("/history")
+def history():
+    return render_template("history.html", rows = get_flight(), format_time=format_time)
 
 @app.route("/")
 def home():
@@ -37,7 +44,10 @@ def plan():
         "metar_arr": get_metar(arr['icao'])
     }
 
+    save_flight(dep['icao'], arr['icao'], cruise_speed, fuel_burn, tot_dist, t_flight_time, t_fuel_consumption)
+
     return render_template("index.html", result=result, departure = departure, arrival = arrival, cruise_speed = request.form["cruise_speed"], fuel_burn = request.form["fuel_burn"])
+    
 
 if __name__ == "__main__":
     app.run(debug=True)
