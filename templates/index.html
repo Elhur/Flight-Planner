@@ -1,22 +1,13 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <link rel="stylesheet" href="{{ url_for('static', filename="style.css") }}">
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Flight Planner</title>
-</head>
-<body>
+{% extends "base.html" %}
+
+    {% block nav %}
     <a class="cloud-link" href="{{ url_for('history') }}">
         <span class="cloud-bg">☁️</span>
         <span class="cloud-text">Saved flights</span>
     </a>
+    {% endblock %}
 
-    <div class="plane">✈️</div>
-    
-    {% for i in range(5) %}
-    <div class="cloud c{{i}}">☁️</div>
-    {% endfor %}
+    {% block content %}
     <h1>FLIGHT PLANNER</h1>
     <h2>By Elhur</h2>
     <form action="/plan" method="post" class="card">
@@ -53,6 +44,4 @@
         <p class="metar"><code>{{result.metar_arr}}</code></p>
     </div>
     {% endif %}
-
-</body>
-</html>
+    {% endblock %}

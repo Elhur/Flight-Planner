@@ -1,19 +1,44 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <link rel="stylesheet" href="{{ url_for('static', filename="style.css") }}">
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Flight History</title>
-</head>
-<body>
-    <a href="{{ url_for('home') }}">Plan a new flight</a>
-    
-    <ul class="card">
-        {% for row in rows %}
-            <li>{{row[0]}} {{ row[1] }} → {{ row[2] }} {{ row[3] }}kts {{ "%.2f"% row[5] }}NM {{ format_time(row[6]) }} {{ "%.1f"% row[4] }} {{ "%.1f"% row[7] }}L</li>
-        {% endfor %}
-    </ul>
+{% extends "base.html" %}
 
-</body>
-</html>
+{% block title %}Flight History{% endblock %}
+
+    {% block nav %}
+    <a class="cloud-link" href="{{ url_for('home') }}">
+        <span class="cloud-bg">☁️</span>
+        <span class="cloud-text">Plan a new flight</span>
+    </a>
+    {% endblock %}
+    
+    {% block content %}
+    <div class="table">
+    <table class="card history-card">
+        <thead>
+            <tr>
+            <th>Date</th>
+            <th>Departure</th>
+            <th>Arrival</th>
+            <th>Cruise speed (kts)</th>
+            <th>Distance (NM)</th>
+            <th>Flight time</th>
+            <th>Fuel burn (L/h)</th>
+            <th>Fuel total(L)</th>
+            </tr>
+        </thead>
+        <tbody>
+        {% for row in rows %}
+            <tr>
+                <td>{{row[0]}} </td>
+                <td>{{ row[1] }}</td>
+                <td>{{ row[2] }}</td>
+                <td>{{ row[3] }}</td>
+                <td>{{ "%.2f"% row[5] }}</td>
+                <td>{{ format_time(row[6]) }}</td>
+                <td>{{ "%.1f"% row[4] }}</td>
+                <td>{{ "%.1f"% row[7] }}</td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+    </div>
+    {% endblock %}
+
