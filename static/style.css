@@ -11,7 +11,8 @@ form {
     padding: 20px;
     width: 90%;
     max-width: 500px;
-    box-sizing: border-box
+    box-sizing: border-box;
+    z-index: 20;
 }
 
 body{
@@ -39,9 +40,65 @@ h1{
     position: absolute;
     top: 220px;
     left: 20px;
-    font-size: 100px;
+    font-size: 130px;
     animation: fly 10s ease-in-out infinite;
     z-index: 10;
+}
+
+.cloud{
+    position: absolute;
+    pointer-events:none;    
+}
+
+.c0{
+    top: 90px;
+    font-size: 200px;
+    animation: float 25s ease infinite;
+    animation-delay: 0s;
+    opacity: 0.6;
+    filter: blur(1px)
+}
+
+.c1{
+    top: 300px;
+    font-size: 90px;
+    animation: float2 15s ease infinite;
+    animation-delay: -5s;
+    filter: brightness(1.15);
+}
+
+.c2{
+    top: 350px;
+    font-size: 170px;
+    animation: float 20s ease infinite;
+    animation-delay: -7s;
+    filter: brightness(0.85) blur(2px);
+}
+
+.c3{
+    top: 500px;
+    font-size: 110px;
+    animation: float2 17s infinite;
+    animation-delay: 1s;
+    filter: drop-shadow(0 0 20px pink)
+}
+
+.c4{
+    top: 10px;
+    font-size: 170px;
+    animation: float2 18s infinite;
+    animation-delay: 3s;
+}
+
+
+@keyframes float {
+    from {left: -20%;}
+    to {left: 100%}
+}
+
+@keyframes float2 {
+    from {right: -20%;}
+    to {right: 100%;}
 }
 
 @keyframes fly {
@@ -83,4 +140,29 @@ h1{
 
 .route{
     font-size: 16px
+}
+
+.cloud-text{
+    position: absolute;
+    top: 55%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    color: rgba(134, 43, 220, 0.658);
+    white-space: nowrap;
+    font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+}
+
+.cloud-link{
+    position: absolute;
+    top: 40%;
+    right: 10%;
+    display: inline-block;
+    text-decoration: none;
+    background: none;
+    z-index: 30;
+}
+
+.cloud-bg {
+    font-size: 170px;
+    top: 100px
 }

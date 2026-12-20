@@ -7,7 +7,16 @@
     <title>Flight Planner</title>
 </head>
 <body>
+    <a class="cloud-link" href="{{ url_for('history') }}">
+        <span class="cloud-bg">☁️</span>
+        <span class="cloud-text">Saved flights</span>
+    </a>
+
     <div class="plane">✈️</div>
+    
+    {% for i in range(5) %}
+    <div class="cloud c{{i}}">☁️</div>
+    {% endfor %}
     <h1>FLIGHT PLANNER</h1>
     <h2>By Elhur</h2>
     <form action="/plan" method="post" class="card">
