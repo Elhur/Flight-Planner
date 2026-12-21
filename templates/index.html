@@ -43,21 +43,38 @@
         <p class="metar"><code>{{result.metar_dep}}</code></p>
         <p class="metar"><code>{{result.metar_arr}}</code></p>
     </div>
+    {% endif %}
 
     <div id="map"></div>
     <script>
-    const map = L.map("map");
+    const map = L.map("map").setView([45.5, -73.61], 8);
 
     L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
         maxZoom: 19,
         attribution: "&copy; OpenStreetMap contributors"
     }).addTo(map);
 
+    {% if result %}
     L.marker([{{ result.dep_lat }}, {{ result.dep_lon }}]).addTo(map).bindPopup("{{result.dep_icao}}");
     L.marker([{{ result.arr_lat}}, {{result.arr_lon}}]).addTo(map).bindPopup("{{result.arr_icao}}");
 
     const line = L.polyline([[{{ result.dep_lat }}, {{ result.dep_lon }}], [{{ result.arr_lat}}, {{result.arr_lon}}]]).addTo(map);
     map.fitBounds(line.getBounds())
-    </script>
     {% endif %}
+
+    map.on("click", function (e) {
+    console.log(e.latlng.lat, e.latlng.lng);   
+
+    fetch(`/nearest?lat=${e.latlng.lat}&lon=${e.latlng.lng}`)
+    .then(response => response.json())
+    .then(data => {
+        console.log(data.code, data.name);
+   if (document.getElementById("departure").value === "") {
+        document.getElementById("departure").value = data.code
+   } 
+   else {
+        document.getElementById("arrival").value = data.code};
+    });
+    });
+    </script>
     {% endblock %}

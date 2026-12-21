@@ -33,6 +33,15 @@ def get_airport(point):
         print(f"Airport {airports[code.lower()]["name"]} selected")
         return airports[code.lower()]
 
+def nearest_airport(lat, lon):
+    click = {'latitude': float(lat), 'longitude': float(lon)}
+    click_distance = {}
+    for code, info in airports.items():
+        click_distance[code] = distance_nm(click, info)
+
+    return min(click_distance, key=click_distance.get)
+
+ 
 def distance_nm(dep, arr):
     latd = math.radians(dep['latitude'])
     longd = math.radians(dep['longitude'])

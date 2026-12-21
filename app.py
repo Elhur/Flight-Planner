@@ -1,5 +1,5 @@
-from flask import Flask, render_template, request
-from calculator import airports, distance_nm, flight_time, fuel_consumption, format_time, get_metar
+from flask import Flask, render_template, request, jsonify
+from calculator import airports, distance_nm, flight_time, fuel_consumption, format_time, get_metar, nearest_airport
 import math
 from database import init_db, save_flight, get_flight
 
@@ -7,9 +7,12 @@ init_db()
 
 app = Flask(__name__)
 
-@app.route("/map")
-def mapdata():
-    return render_template("map.html")
+@app.route("/nearest")
+def nearest():
+    nearest_lat = request.args["lat"]
+    nearest_lon = request.args["lon"]
+    nearest_code = airports[nearest_airport(nearest_lat, nearest_lon)]
+    return jsonify({"code": nearest_code['icao'],"name": nearest_code['name']})
 
 @app.route("/history")
 def history():
