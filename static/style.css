@@ -172,6 +172,7 @@ h1{
     margin-top: 50px;
     max-width: 1000px;
     border-collapse: collapse;
+    backdrop-filter: blur(8px)
 }
 
 .history-card th,
@@ -187,4 +188,11 @@ h1{
 .table{
     overflow-x: auto;
     max-width: 100%;
+}
+
+#map { 
+    height: 500px;
+    width: 90%;
+    max-width: 1000px;
+    border-radius: 12px;
 }

@@ -7,6 +7,10 @@ init_db()
 
 app = Flask(__name__)
 
+@app.route("/map")
+def mapdata():
+    return render_template("map.html")
+
 @app.route("/history")
 def history():
     return render_template("history.html", rows = get_flight(), format_time=format_time)
@@ -41,7 +45,13 @@ def plan():
         "time": format_time(t_flight_time),
         "fuel": f"{math.ceil(t_fuel_consumption)} L",
         "metar_dep": get_metar(dep['icao']),
-        "metar_arr": get_metar(arr['icao'])
+        "metar_arr": get_metar(arr['icao']),
+        "dep_lat": dep['latitude'],
+        "dep_lon": dep['longitude'],
+        "arr_lat": arr['latitude'],
+        "arr_lon": arr['longitude'],
+        "dep_icao": dep['icao'],
+        "arr_icao": arr['icao']
     }
 
     save_flight(dep['icao'], arr['icao'], cruise_speed, fuel_burn, tot_dist, t_flight_time, t_fuel_consumption)
