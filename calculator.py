@@ -41,6 +41,14 @@ def nearest_airport(lat, lon):
 
     return min(click_distance, key=click_distance.get)
 
+def route_distance(route):
+    total = 0
+    leg_distance = {}
+    for i in range(len(route) - 1):
+        leg_distance[i+1] = distance_nm(route[i], route[i+1])
+        total += distance_nm(route[i], route[i+1])
+    return leg_distance, total
+
  
 def distance_nm(dep, arr):
     latd = math.radians(dep['latitude'])
