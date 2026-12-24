@@ -46,6 +46,10 @@ def plan():
     route.append(arr)
     legs, tot_dist = route_distance(route)
 
+    route_points = []
+    for p in route:
+        route_points.append([p['latitude'], p['longitude']])
+
     t_flight_time = flight_time(tot_dist, cruise_speed)
     t_fuel_consumption = fuel_consumption(t_flight_time, fuel_burn)
 
@@ -62,7 +66,8 @@ def plan():
         "arr_lat": arr['latitude'],
         "arr_lon": arr['longitude'],
         "dep_icao": dep['icao'],
-        "arr_icao": arr['icao']
+        "arr_icao": arr['icao'],
+        "route_points": route_points
     }
 
     save_flight(dep['icao'], arr['icao'], cruise_speed, fuel_burn, tot_dist, t_flight_time, t_fuel_consumption)

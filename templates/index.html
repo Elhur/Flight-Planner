@@ -63,7 +63,8 @@
     L.marker([{{ result.dep_lat }}, {{ result.dep_lon }}]).addTo(map).bindPopup("{{result.dep_icao}}");
     L.marker([{{ result.arr_lat}}, {{result.arr_lon}}]).addTo(map).bindPopup("{{result.arr_icao}}");
 
-    const line = L.polyline([[{{ result.dep_lat }}, {{ result.dep_lon }}], [{{ result.arr_lat}}, {{result.arr_lon}}]]).addTo(map);
+    const line = L.polyline({{ result.route_points | tojson }}).addTo(map);
+    for (const p of {{result.route_points | tojson }}) {L.circleMarker([p[0], p[1]], {radius: 7}).addTo(map);}
     map.fitBounds(line.getBounds());
 
     {% endif %}
