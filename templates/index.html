@@ -26,6 +26,8 @@
         {% if error%}
             <p class="error">{{error}}</p>
         {% endif %}
+
+        <input type="hidden" id="waypoints" name="waypoints" value="[]">
         <button type="submit">Plan flight</button>
     </form>
 
@@ -47,6 +49,7 @@
 
     <div id="map"></div>
     <script>
+
     const map = L.map("map").setView([45.5, -73.61], 8);
 
     L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
@@ -54,27 +57,47 @@
         attribution: "&copy; OpenStreetMap contributors"
     }).addTo(map);
 
+    const waypoints = [];
+
     {% if result %}
     L.marker([{{ result.dep_lat }}, {{ result.dep_lon }}]).addTo(map).bindPopup("{{result.dep_icao}}");
     L.marker([{{ result.arr_lat}}, {{result.arr_lon}}]).addTo(map).bindPopup("{{result.arr_icao}}");
 
     const line = L.polyline([[{{ result.dep_lat }}, {{ result.dep_lon }}], [{{ result.arr_lat}}, {{result.arr_lon}}]]).addTo(map);
-    map.fitBounds(line.getBounds())
+    map.fitBounds(line.getBounds());
+
     {% endif %}
 
     map.on("click", function (e) {
     console.log(e.latlng.lat, e.latlng.lng);   
 
+    if (document.getElementById("departure").value === "") {
+        
     fetch(`/nearest?lat=${e.latlng.lat}&lon=${e.latlng.lng}`)
     .then(response => response.json())
     .then(data => {
         console.log(data.code, data.name);
-   if (document.getElementById("departure").value === "") {
         document.getElementById("departure").value = data.code
-   } 
+   })}
+
+   else if (document.getElementById("arrival").value === "") {
+    fetch(`/nearest?lat=${e.latlng.lat}&lon=${e.latlng.lng}`)
+    .then(response => response.json())
+    .then(data => {
+        console.log(data.code, data.name);
+        document.getElementById("arrival").value = data.code
+    })}
+
    else {
-        document.getElementById("arrival").value = data.code};
-    });
-    });
+        const lat = e.latlng.lat;
+        const lng = e.latlng.lng;
+        console.log(lat, lng);
+        L.circleMarker([lat, lng], {radius: 7}).addTo(map);
+        waypoints.push([lat, lng]);
+        document.getElementById("waypoints").value = JSON.stringify(waypoints);
+        console.log(waypoints)
+   }
+
+    })
     </script>
     {% endblock %}

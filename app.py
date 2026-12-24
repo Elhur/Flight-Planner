@@ -1,7 +1,8 @@
 from flask import Flask, render_template, request, jsonify
-from calculator import airports, distance_nm, flight_time, fuel_consumption, format_time, get_metar, nearest_airport
+from calculator import airports, distance_nm, flight_time, fuel_consumption, format_time, get_metar, nearest_airport, route_distance
 import math
 from database import init_db, save_flight, get_flight
+import json
 
 init_db()
 
@@ -37,7 +38,14 @@ def plan():
     dep = airports[departure.lower()]
     arr = airports[arrival.lower()]
 
-    tot_dist = distance_nm(dep, arr)
+    waypoints = json.loads(request.form["waypoints"])
+    route = []
+    route.append(dep)
+    for points in waypoints:
+        route.append({'latitude':points[0], 'longitude':points[1]})
+    route.append(arr)
+    legs, tot_dist = route_distance(route)
+
     t_flight_time = flight_time(tot_dist, cruise_speed)
     t_fuel_consumption = fuel_consumption(t_flight_time, fuel_burn)
 

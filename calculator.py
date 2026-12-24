@@ -3,7 +3,10 @@ import csv
 import requests
 
 def get_metar(icao):
-    response = requests.get("https://aviationweather.gov/api/data/metar", params={"ids": icao, "format": "json"}, timeout=10)
+    try: 
+        response = requests.get("https://aviationweather.gov/api/data/metar", params={"ids": icao, "format": "json"}, timeout=10)
+    except requests.exceptions.RequestException:
+        return "A problem occurred. Try reloading."
     if response.status_code == 204:
         return "METAR unavailable"
     else:
